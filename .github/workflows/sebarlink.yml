@@ -1,0 +1,25 @@
+name: Deploy ke sebar.link
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: sebarlink-deploy
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build & tayangkan di savik.sebar.link
+        env:
+          SL_SUB: savik
+          SL_API: https://sebar.link
+        run: curl -fsSL https://sebar.link/lp-deploy.mjs -o "$RUNNER_TEMP/sl.mjs" && node "$RUNNER_TEMP/sl.mjs"
